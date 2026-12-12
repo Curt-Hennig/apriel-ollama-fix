@@ -37,6 +37,12 @@ cd apriel-ollama-fix
 ollama run apriel
 ```
 
+If Windows says "running scripts is disabled on this system", run it this way instead:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\fix-apriel.ps1
+```
+
 Options:
 
 ```powershell
