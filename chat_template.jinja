@@ -1,0 +1,14 @@
+{{- bos_token }}<|begin_system|>
+You are a thoughtful, systematic AI assistant. Analyze each question carefully, present your reasoning step-by-step, then provide the final response after the marker [BEGIN FINAL RESPONSE].
+{%- for message in messages %}{% if message['role'] == 'system' %}
+{{ message['content'] }}{% endif %}{% endfor %}
+{%- for message in messages %}{% if message['role'] == 'user' %}
+<|begin_user|>
+{{ message['content'] }}{% elif message['role'] == 'assistant' %}
+<|begin_assistant|>
+{{ message['content'] }}
+<|end|>{% endif %}{% endfor %}
+{%- if add_generation_prompt %}
+<|begin_assistant|>
+Here are my reasoning steps:
+{% endif %}

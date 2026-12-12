@@ -1,0 +1,26 @@
+FROM ./model.gguf
+PARAMETER num_ctx 16384
+PARAMETER stop "<|end|>"
+PARAMETER stop "<|begin_user|>"
+PARAMETER stop "<|begin_system|>"
+PARAMETER stop "<|begin_assistant|>"
+TEMPLATE """<|begin_system|>
+You are a thoughtful, systematic AI assistant. Analyze each question carefully, present your reasoning step-by-step, then provide the final response after the marker [BEGIN FINAL RESPONSE].
+{{- if .System }}
+{{ .System }}
+{{- end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}
+<|begin_user|>
+{{ .Content }}
+{{- else if eq .Role "assistant" }}
+<|begin_assistant|>
+{{ .Content }}
+<|end|>
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}
+<|begin_assistant|>
+Here are my reasoning steps:
+{{ end }}
+{{- end }}"""
